@@ -203,7 +203,7 @@ export default function DeveloperPortal() {
 
 const SWIFTPAY_API_KEY = 'your-api-key';
 const SWIFTPAY_TILL_ID = 'your-till-id';
-const SWIFTPAY_BACKEND_URL = 'https://swiftpay-backend-uvv9.onrender.com';
+const SWIFTPAY_BACKEND_URL = 'https://swiftpayfinancial.fly.dev';
 
 // Use the code samples below to add payment functionality
 // to your website or application`
@@ -224,7 +224,7 @@ const SWIFTPAY_BACKEND_URL = 'https://swiftpay-backend-uvv9.onrender.com';
 async function initiatePayment() {
   const SWIFTPAY_API_KEY = 'your-api-key';
   const SWIFTPAY_TILL_ID = 'your-till-id';
-  const SWIFTPAY_BACKEND_URL = 'https://swiftpay-backend-uvv9.onrender.com';
+  const SWIFTPAY_BACKEND_URL = 'https://swiftpayfinancial.fly.dev';
   
   const phoneNumber = prompt('Enter phone number (2547XXXXXXXX):');
   const amount = 100; // Your amount
@@ -271,7 +271,7 @@ function CheckoutPage() {
   
   const SWIFTPAY_API_KEY = 'your-api-key';
   const SWIFTPAY_TILL_ID = 'your-till-id';
-  const SWIFTPAY_BACKEND_URL = 'https://swiftpay-backend-uvv9.onrender.com';
+  const SWIFTPAY_BACKEND_URL = 'https://swiftpayfinancial.fly.dev';
   
   const handlePayment = async (e) => {
     e.preventDefault();
@@ -379,7 +379,7 @@ app.use(express.json());
 // SwiftPay Configuration
 const SWIFTPAY_API_KEY = process.env.SWIFTPAY_API_KEY;
 const SWIFTPAY_TILL_ID = process.env.SWIFTPAY_TILL_ID;
-const SWIFTPAY_BACKEND_URL = process.env.SWIFTPAY_BACKEND_URL || 'https://swiftpay-backend-uvv9.onrender.com';
+const SWIFTPAY_BACKEND_URL = process.env.SWIFTPAY_BACKEND_URL || 'https://swiftpayfinancial.fly.dev';
 
 // Normalize phone number to 254 format
 function normalizePhoneNumber(phone) {
@@ -469,7 +469,7 @@ app.listen(3000, () => {
 // SwiftPay Configuration
 define('SWIFTPAY_API_KEY', 'your-api-key');
 define('SWIFTPAY_TILL_ID', 'your-till-id');
-define('SWIFTPAY_BACKEND_URL', 'https://swiftpay-backend-uvv9.onrender.com');
+define('SWIFTPAY_BACKEND_URL', 'https://swiftpayfinancial.fly.dev');
 
 function normalizePhoneNumber($phone) {
     if (!$phone) return null;
@@ -560,7 +560,7 @@ from typing import Dict, Optional, Any
 # Configuration
 SWIFTPAY_API_KEY = os.getenv('SWIFTPAY_API_KEY', 'your-api-key')
 SWIFTPAY_TILL_ID = os.getenv('SWIFTPAY_TILL_ID', 'your-till-id')
-SWIFTPAY_BACKEND_URL = os.getenv('SWIFTPAY_BACKEND_URL', 'https://swiftpay-backend-uvv9.onrender.com')
+SWIFTPAY_BACKEND_URL = os.getenv('SWIFTPAY_BACKEND_URL', 'https://swiftpayfinancial.fly.dev')
 
 class SwiftPayClient:
     """SwiftPay API Client for Python"""
@@ -759,7 +759,7 @@ app = Flask(__name__)
 # Configuration
 SWIFTPAY_API_KEY = os.getenv('SWIFTPAY_API_KEY', 'your-api-key')
 SWIFTPAY_TILL_ID = os.getenv('SWIFTPAY_TILL_ID', 'your-till-id')
-SWIFTPAY_BACKEND_URL = 'https://swiftpay-backend-uvv9.onrender.com'
+SWIFTPAY_BACKEND_URL = 'https://swiftpayfinancial.fly.dev'
 
 def normalize_phone(phone):
     """Normalize phone to 254 format"""
@@ -832,7 +832,7 @@ add_action('init', 'swiftpay_init');
 function swiftpay_init() {
     define('SWIFTPAY_API_KEY', get_option('swiftpay_api_key', 'your-api-key'));
     define('SWIFTPAY_TILL_ID', get_option('swiftpay_till_id', 'your-till-id'));
-    define('SWIFTPAY_BACKEND_URL', 'https://swiftpay-backend-uvv9.onrender.com');
+    define('SWIFTPAY_BACKEND_URL', 'https://swiftpayfinancial.fly.dev');
 }
 
 // Add settings page
@@ -1009,7 +1009,7 @@ function swiftpay_payment_form_shortcode() {
         code: `// Check payment status
 const checkoutId = 'ws_CO_13012021095000000001';
 
-const response = await fetch('https://swiftpay-backend-uvv9.onrender.com/api/mpesa-verification-proxy', {
+const response = await fetch('https://swiftpayfinancial.fly.dev/api/mpesa-verification-proxy', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json'
@@ -1065,7 +1065,7 @@ const status = await response.json();
         code: `// Poll payment status
 async function checkPaymentStatus(checkoutId, maxAttempts = 10, interval = 3000) {
   for (let i = 0; i < maxAttempts; i++) {
-    const response = await fetch('https://swiftpay-backend-uvv9.onrender.com/api/mpesa-verification-proxy', {
+    const response = await fetch('https://swiftpayfinancial.fly.dev/api/mpesa-verification-proxy', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -2087,14 +2087,14 @@ async function checkPaymentStatus(checkoutId, maxAttempts = 10, interval = 3000)
                     </h3>
                     <div className="bg-secondary/50 rounded-lg p-4 mb-4">
                       <code className="text-primary font-mono">
-                        https://swiftpay-backend-uvv9.onrender.com
+                        https://swiftpayfinancial.fly.dev
                       </code>
                     </div>
                     <p className="text-muted-foreground text-sm">
                       All API endpoints are relative to this base URL. For example, the full URL for the STK Push endpoint would be:
                     </p>
                     <code className="block mt-2 text-xs text-muted-foreground bg-secondary/50 p-2 rounded">
-                      https://swiftpay-backend-uvv9.onrender.com/api/mpesa/stk-push-api
+                      https://swiftpayfinancial.fly.dev/api/mpesa/stk-push-api
                     </code>
                   </div>
                 </div>

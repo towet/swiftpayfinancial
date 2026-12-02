@@ -85,7 +85,7 @@ export default function DashboardWallet() {
   // Display-only: the URL shown in developer code samples (real calls go through /api).
   const apiBaseUrl =
     (import.meta as any)?.env?.VITE_API_BASE_URL ||
-    "https://swiftpay-backend-uvv9.onrender.com";
+    "https://swiftpayfinancial.fly.dev";
 
   const formatAmount = (value: number) => {
     return new Intl.NumberFormat("en-KE", {

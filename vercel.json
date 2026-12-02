@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://swiftpay-backend-uvv9.onrender.com/api/$1"
+      "destination": "https://swiftpayfinancial.fly.dev/api/$1"
     },
     {
       "source": "/api-docs",

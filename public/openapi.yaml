@@ -8,7 +8,7 @@ info:
     Notes:
     - Keep API keys on the server side. Do not expose credentials in client-side code.
 servers:
-  - url: https://swiftpay-backend-uvv9.onrender.com
+  - url: https://swiftpayfinancial.fly.dev
     description: Production (Render)
   - url: /api
     description: Vercel proxy (/api -> backend)
