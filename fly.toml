@@ -1,5 +1,5 @@
-app = "swiftpay-backend"
-primary_region = "lhr"
+app = "swiftpayfinancial"
+primary_region = "jnb"
 
 [build]
 
