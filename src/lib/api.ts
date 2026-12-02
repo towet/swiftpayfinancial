@@ -9,8 +9,11 @@ const rawEnvUrl =
   (import.meta as any)?.env?.VITE_API_URL ||
   '';
 
-const API_BASE_URL = rawEnvUrl
-  ? String(rawEnvUrl).replace(/\/api\/?$/, '').replace(/\/+$/, '')
+// Ignore retired Render URL if still set in Vercel env vars so relative /api rewrites to Fly.io are used
+const safeEnvUrl = String(rawEnvUrl).includes('onrender.com') ? '' : rawEnvUrl;
+
+const API_BASE_URL = safeEnvUrl
+  ? String(safeEnvUrl).replace(/\/api\/?$/, '').replace(/\/+$/, '')
   : '';
 
 if (API_BASE_URL) {
