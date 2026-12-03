@@ -97,7 +97,19 @@ const MPESA_CONSUMER_KEY = process.env.MPESA_CONSUMER_KEY || '';
 const MPESA_CONSUMER_SECRET = process.env.MPESA_CONSUMER_SECRET || '';
 const MPESA_BUSINESS_SHORT_CODE = process.env.MPESA_BUSINESS_SHORT_CODE || '';
 const MPESA_PASSKEY = process.env.MPESA_PASSKEY || '';
-const CALLBACK_URL = process.env.RENDER_EXTERNAL_URL || process.env.CALLBACK_URL || 'http://localhost:5000';
+const rawCallbackUrl = (
+  process.env.CALLBACK_URL ||
+  process.env.RENDER_EXTERNAL_URL ||
+  (process.env.FLY_APP_NAME ? `https://${process.env.FLY_APP_NAME}.fly.dev` : '') ||
+  'http://localhost:5000'
+)
+  .trim()
+  .replace(/\/api\/.*$/i, '')
+  .replace(/\/+$/, '');
+const CALLBACK_URL = /^https?:\/\//i.test(rawCallbackUrl)
+  ? rawCallbackUrl
+  : `https://${rawCallbackUrl}`;
+console.log('🔗 Effective CALLBACK_URL:', CALLBACK_URL);
 
 const MPESA_WALLET_TRANSACTION_TYPE =
   process.env.MPESA_WALLET_TRANSACTION_TYPE ||
